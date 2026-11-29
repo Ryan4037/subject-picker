@@ -1,0 +1,9 @@
+# Personal subject data must never be committed
+subjects.json
+subjects-updated.json
+*.personal.json
+
+# Build output and OS files
+_site/
+.DS_Store
+Thumbs.db
