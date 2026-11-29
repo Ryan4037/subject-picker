@@ -97,3 +97,8 @@ The item with the highest score is recommended. A never-revised item is treated 
 - `.github/workflows/deploy.yml` — manual GitHub Pages deployment
 
 # Happy Revision!
+
+
+## Theme support for future pages
+
+All pages on the site should include the shared `style.css` stylesheet and `theme.js` script. Add the standard theme toggle button to the page header using the `theme-toggle` ID and the `theme-icon` / `theme-label` elements. The shared script reads and saves the `subject-picker-theme` preference in local storage, so the selected theme stays consistent when visitors move between pages. Use the existing CSS variables (such as `--ink`, `--paper`, `--canvas`, `--line`, and `--muted`) for new components, and add dark-theme overrides only where a component uses hard-coded colours.
