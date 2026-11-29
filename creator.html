@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Create your own Subject Picker subjects.json file in your browser.">
+  <title>Create subjects.json · Subject Picker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./creator.js" defer></script>
+</head>
+<body>
+  <div class="page-shell creator-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Subject Picker home">
+        <span class="brand-mark">SP</span>
+        <span class="brand-name">SUBJECT PICKER</span>
+      </a>
+      <div class="creator-nav">
+        <a class="button button-secondary" href="./">← Back to Subject Picker</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="creator-intro">
+        <p class="eyebrow">BUILD YOUR OWN REVISION PLAN</p>
+        <h1>Subjects JSON<br><span>Creator.</span></h1>
+        <p class="intro-copy">Add your subjects, revision resources and topics. Your data stays in this browser, and you can download a compatible subjects.json whenever you're ready.</p>
+      </section>
+
+      <div id="creator-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="creator-layout">
+        <div class="creator-editor-column">
+          <section class="creator-card">
+            <div class="creator-card-heading">
+              <div><p class="eyebrow">SUBJECT DETAILS</p><h2 id="editor-title">Add a subject</h2></div>
+              <span class="creator-step">01</span>
+            </div>
+            <form id="subject-form">
+              <div class="form-grid">
+                <label class="field field-wide">Subject name
+                  <input id="subject-name" type="text" maxlength="80" placeholder="e.g. Mathematics" required>
+                </label>
+                <label class="field">Current grade
+                  <input id="current-grade" type="number" min="0" max="9" step="1" value="6" required>
+                </label>
+                <label class="field">Target grade
+                  <input id="target-grade" type="number" min="0" max="9" step="1" value="8" required>
+                </label>
+                <label class="field field-wide">Overall difficulty <output id="subject-difficulty-output" for="subject-difficulty">5 / 10</output>
+                  <input id="subject-difficulty" type="range" min="1" max="10" value="5">
+                </label>
+              </div>
+
+              <div class="editor-subsection">
+                <div class="subsection-heading"><div><p class="eyebrow">WHERE YOU REVISE</p><h3>Revision platforms</h3></div><button class="text-button" id="add-platform" type="button">+ Add platform</button></div>
+                <div id="platform-list" class="dynamic-list"></div>
+                <p class="field-hint">Add a website, textbook, class notes or another revision resource.</p>
+              </div>
+
+              <div class="editor-subsection">
+                <div class="subsection-heading"><div><p class="eyebrow">HOW YOU TRACK PROGRESS</p><h3>Topics</h3></div></div>
+                <div class="choice-row">
+                  <label class="choice-card"><input type="radio" name="tracking-mode" value="whole" checked><span><strong>Whole subject</strong><small>One revision score for the entire subject.</small></span></label>
+                  <label class="choice-card"><input type="radio" name="tracking-mode" value="topics"><span><strong>Individual topics</strong><small>Track and prioritise each topic separately.</small></span></label>
+                </div>
+                <div id="topics-editor" class="topics-editor" hidden>
+                  <div class="subsection-heading"><span class="field-hint">Add each topic and its difficulty.</span><button class="text-button" id="add-topic" type="button">+ Add topic</button></div>
+                  <div id="topic-list" class="dynamic-list"></div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button-primary" id="save-subject" type="submit">+ Add subject</button>
+                <button class="button button-secondary" id="cancel-edit" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="creator-card">
+            <div class="creator-card-heading">
+              <div><p class="eyebrow">YOUR REVISION PLAN</p><h2>Your subjects <span class="count-pill" id="subject-count">0</span></h2></div>
+              <span class="creator-step">02</span>
+            </div>
+            <div id="subject-list" class="subject-editor-list">
+              <div class="empty-subjects"><span aria-hidden="true">＋</span><strong>No subjects yet</strong><p>Add your first subject using the form above.</p></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="creator-preview-column">
+          <section class="json-card">
+            <div class="json-card-heading">
+              <div><p class="eyebrow">LIVE OUTPUT</p><h2>JSON preview</h2></div>
+              <span id="json-status" class="json-status">Waiting for subjects</span>
+            </div>
+            <pre class="json-preview" id="json-preview" aria-label="Live JSON preview"><code>{}</code></pre>
+          </section>
+          <section class="download-card">
+            <div class="download-icon" aria-hidden="true">↓</div>
+            <p class="eyebrow">READY WHEN YOU ARE</p>
+            <h2>Take your subjects with you.</h2>
+            <p>Download your file and upload it on the Subject Picker homepage. Nothing is sent to a server.</p>
+            <button class="button button-download" id="download-json" type="button" disabled>↓ Download subjects.json</button>
+            <p class="download-note">The file is generated on your device.</p>
+          </section>
+          <div class="privacy-note"><span aria-hidden="true">●</span><p><strong>Private by design</strong><br>Your subjects and revision information never leave your browser through this tool.</p></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer"><span>SUBJECT PICKER</span><span>Build your plan. Keep your data.</span></footer>
+  </div>
+</body>
+</html>
