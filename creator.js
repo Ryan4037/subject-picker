@@ -277,9 +277,12 @@
       if (!name.trim() || !subject || typeof subject !== "object" || Array.isArray(subject)) {
         throw new Error('The subject "' + name + '" has an invalid format.');
       }
-      for (const field of ["current_grade", "target_grade", "difficulty", "revision_platforms", "topics", "last_revised"]) {
+      // last_revised is optional in older subjects.json files.
+      // If it is absent, initialise it to 0 rather than rejecting the whole file.
+      for (const field of ["current_grade", "target_grade", "difficulty", "revision_platforms", "topics"]) {
         if (!(field in subject)) throw new Error('"' + name + '" is missing the "' + field + '" field.');
       }
+      if (!("last_revised" in subject)) subject.last_revised = 0;
       if (!Number.isFinite(Number(subject.current_grade)) || !Number.isFinite(Number(subject.target_grade)) ||
           !Number.isFinite(Number(subject.difficulty)) || !Array.isArray(subject.revision_platforms) ||
           !(subject.topics === null || (subject.topics && typeof subject.topics === "object" && !Array.isArray(subject.topics)))) {
@@ -288,9 +291,11 @@
       if (subject.topics) {
         for (const [topicName, topic] of Object.entries(subject.topics)) {
           if (!topicName.trim() || !topic || typeof topic !== "object" || Array.isArray(topic) ||
-              !Number.isFinite(Number(topic.difficulty)) || !("last_revised" in topic)) {
+              !Number.isFinite(Number(topic.difficulty))) {
             throw new Error('A topic in "' + name + '" has an invalid format.');
           }
+          // Topic revision timestamps are also optional in some older files.
+          if (!("last_revised" in topic)) topic.last_revised = 0;
         }
       }
     }
