@@ -30,6 +30,19 @@
 
       <div id="creator-notice" class="notice" role="status" aria-live="polite" hidden></div>
 
+      <section class="import-card">
+        <div class="import-copy">
+          <span class="import-icon" aria-hidden="true">↥</span>
+          <div><p class="eyebrow">ALREADY HAVE A FILE?</p><h2>Continue where you left off.</h2>
+          <p>Upload a previous subjects.json to load all its subjects, topics, revision platforms and saved progress into the editor.</p></div>
+        </div>
+        <div class="import-actions">
+          <label class="button button-secondary file-button" for="import-json">↥ Upload existing subjects.json</label>
+          <input id="import-json" class="visually-hidden" type="file" accept=".json,application/json">
+          <span id="import-file-name" class="import-file-name">No file selected</span>
+        </div>
+      </section>
+
       <div class="creator-layout">
         <div class="creator-editor-column">
           <section class="creator-card">
