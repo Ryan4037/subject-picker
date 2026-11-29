@@ -11,6 +11,39 @@
   let currentFileName = "subjects.json";
   let hasUnsavedChanges = false;
 
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const toggle = el("theme-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      toggle.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+      toggle.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+    }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = dark ? "#111827" : "#f5f7fb";
+  }
+
+  function initialiseTheme() {
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("subject-picker-theme") || "light";
+    } catch (_) {
+      // Theme still works for this visit if browser storage is unavailable.
+    }
+    applyTheme(savedTheme);
+    el("theme-toggle").addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("subject-picker-theme", nextTheme);
+      } catch (_) {
+        // Do not interrupt the theme toggle if storage is unavailable.
+      }
+    });
+  }
+
   function showNotice(message, type = "info") {
     const notice = el("notice");
     notice.textContent = message;
@@ -275,6 +308,7 @@
   }
 
   function start() {
+    initialiseTheme();
     el("subjects-file").addEventListener("change", (event) => {
       const file = event.target.files && event.target.files[0];
       if (file) handleFileSelection(file);
