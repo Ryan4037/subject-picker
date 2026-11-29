@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A private, browser-based revision picker. Upload your own subjects JSON file to get your next revision recommendation.">
+  <title>Subject Picker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Subject Picker home">
+        <span class="brand-mark">SP</span>
+        <span class="brand-name">SUBJECT PICKER</span>
+      </a>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span>LOCAL-ONLY REVISION TOOL</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">YOUR REVISION, PRIORITISED</p>
+        <h1>What should you<br><span>revise next?</span></h1>
+        <p class="intro-copy">Upload your own subjects.json file and Subject Picker will rank your subjects or topics by revision priority. Your file stays in your browser.</p>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section id="upload-panel" class="upload-panel">
+        <div class="upload-icon" aria-hidden="true">JSON</div>
+        <p class="eyebrow">YOUR FILE STAYS YOURS</p>
+        <h2>Upload your subjects.json</h2>
+        <p class="upload-copy">Choose the JSON file from your computer. It is read locally by your browser; it is not uploaded to this website, GitHub, or a server.</p>
+        <label class="button button-primary upload-button" for="subjects-file">Choose subjects.json</label>
+        <input id="subjects-file" type="file" accept=".json,application/json" hidden>
+        <p class="upload-footnote">Your file must follow the format described in the README. You can change or upload another file at any time.</p>
+      </section>
+
+      <section id="app-content" hidden aria-busy="false">
+        <div class="loaded-file-row">
+          <div>
+            <p class="eyebrow">CURRENT FILE</p>
+            <strong id="loaded-file-name">No file loaded</strong>
+            <span id="unsaved-indicator" class="unsaved-indicator" hidden> • Unsaved changes</span>
+          </div>
+          <label class="button button-secondary file-button" for="subjects-file">Change file</label>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE NEXT PICK</p>
+            <h2>Start here</h2>
+          </div>
+          <button class="button button-secondary" id="refresh-pick" type="button">Recalculate</button>
+        </div>
+
+        <article class="pick-card">
+          <div class="pick-card-top">
+            <span class="pick-label"><span class="pick-label-dot"></span> HIGHEST PRIORITY</span>
+            <span class="score-pill">Priority <strong id="priority-score">—</strong></span>
+          </div>
+
+          <div class="pick-main">
+            <p class="eyebrow" id="subject-overline">SUBJECT</p>
+            <h2 id="chosen-subject">—</h2>
+            <p class="chosen-topic" id="chosen-topic" hidden></p>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail">
+              <span class="detail-label">LAST REVISED</span>
+              <strong id="last-revised">—</strong>
+            </div>
+            <div class="detail">
+              <span class="detail-label">DIFFICULTY</span>
+              <strong id="difficulty">—</strong>
+            </div>
+            <div class="detail">
+              <span class="detail-label">CURRENT → TARGET</span>
+              <strong id="grade-goal">—</strong>
+            </div>
+          </div>
+
+          <div class="resources-block">
+            <p class="eyebrow">READY TO STUDY?</p>
+            <h3>Revision resources</h3>
+            <ul class="resource-list" id="resources"></ul>
+            <p class="muted-note" id="empty-resources" hidden>No revision resources have been added for this subject.</p>
+          </div>
+
+          <div class="pick-actions">
+            <p>Finished revising? Mark this item as done. Then download your updated JSON file to keep the new revision date.</p>
+            <button class="button button-primary" id="mark-revised" type="button">I've revised this <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <section class="stats-grid" aria-label="Revision overview">
+          <article class="stat-card">
+            <span class="stat-label">TRACKED ITEMS</span>
+            <strong id="stat-count">—</strong>
+            <span class="stat-caption">Subjects and individual topics</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">NEVER REVISED</span>
+            <strong id="stat-never">—</strong>
+            <span class="stat-caption">Items with no revision date yet</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">REVISED BEFORE</span>
+            <strong id="stat-reviewed">—</strong>
+            <span class="stat-caption">Items with a saved revision date</span>
+          </article>
+        </section>
+
+        <section class="tracked-section">
+          <div class="section-heading tracked-heading">
+            <div>
+              <p class="eyebrow">YOUR REVISION LIST</p>
+              <h2>All tracked items</h2>
+            </div>
+            <span class="list-hint">Ordered by priority</span>
+          </div>
+          <div class="tracked-list" id="subjects-list"></div>
+        </section>
+
+        <section class="backup-panel">
+          <div>
+            <p class="eyebrow">SAVE YOUR PROGRESS</p>
+            <h2>Download your updated file</h2>
+            <p>Revision dates are kept only in this browser tab while you use the page. Download the updated JSON to save them. Next time, upload that updated file.</p>
+          </div>
+          <div class="backup-actions">
+            <button class="button button-primary" id="download-updated" type="button">Download updated JSON</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SUBJECT PICKER</span>
+      <span>Your data is processed in your browser. Nothing is sent to a server.</span>
+    </footer>
+  </div>
+</body>
+</html>
