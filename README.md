@@ -89,9 +89,11 @@ The item with the highest score is recommended. A never-revised item is treated 
 
 ## Files
 
-- `index.html` — website and upload interface
+- `index.html` — homepage and upload interface
+- `creator.html` — browser-based subjects.json creator
 - `style.css` — responsive styling
 - `app.js` — file validation, scoring, display and updated-JSON download
+- `creator.js` — subject/topic editor, live JSON preview, validation and download
 - `.github/workflows/deploy.yml` — manual GitHub Pages deployment
 
 # Happy Revision!
