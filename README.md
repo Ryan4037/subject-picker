@@ -94,4 +94,4 @@ The item with the highest score is recommended. A never-revised item is treated 
 - `app.js` — file validation, scoring, display and updated-JSON download
 - `.github/workflows/deploy.yml` — manual GitHub Pages deployment
 
-### Have fun revising!
+# Happy Revision!
