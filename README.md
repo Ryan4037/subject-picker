@@ -6,7 +6,7 @@ A free, browser-based revision picker. Students open the site, upload their own 
 
 ## Website address
 
-After enabling GitHub Pages, the site will be available at:
+The site will be available at:
 
 https://ryan4037.github.io/subject-picker/
 
@@ -49,7 +49,7 @@ Example structure (replace these made-up details with your own):
     "topics": null,
     "last_revised": 0
   },
-  "Science": {
+  "Biology": {
     "current_grade": 6,
     "target_grade": 8,
     "difficulty": 6,
@@ -94,23 +94,4 @@ The item with the highest score is recommended. A never-revised item is treated 
 - `app.js` — file validation, scoring, display and updated-JSON download
 - `.github/workflows/deploy.yml` — manual GitHub Pages deployment
 
-There is deliberately no `subjects.json` in this repository.
-
-## Deploy with GitHub Pages
-
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. Open **Actions** → **Deploy Subject Picker to GitHub Pages** → **Run workflow**.
-4. The website should appear at `https://ryan4037.github.io/subject-picker/` after the workflow succeeds.
-
-The workflow packages only `index.html`, `style.css`, and `app.js`. It does not deploy any JSON file.
-
-## Test locally
-
-From this folder, run:
-
-```bash
-python -m http.server 8000
-```
-
-Then open http://localhost:8000 and upload your own JSON file.
+### Have fun revising!
