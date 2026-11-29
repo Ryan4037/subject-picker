@@ -315,7 +315,13 @@
       resetForm();
       renderSubjects();
       renderPreview();
-      showNotice("Imported " + Object.keys(subjects).length + " subject(s) from " + file.name + ". You can now edit them and download the updated file.", "success");
+
+      // Load the first imported subject into the form so the editor is
+      // immediately populated. Other imported subjects remain in the list.
+      const firstImportedSubject = Object.keys(subjects)[0];
+      if (firstImportedSubject) loadForEdit(firstImportedSubject);
+
+      showNotice("Imported " + Object.keys(subjects).length + " subject(s) from " + file.name + ". The first subject is loaded in the editor; choose Edit on another subject to change it.", "success");
     } catch (error) {
       showNotice("Could not import this file: " + error.message, "error");
       $("import-file-name").textContent = "Import failed";
