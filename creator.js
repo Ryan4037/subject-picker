@@ -122,7 +122,7 @@
     $("subject-difficulty-output").textContent = subject.difficulty + " / 10";
     platformDraft = [...(subject.revision_platforms || [])];
     topicDraft = subject.topics ? Object.entries(subject.topics).map(([topicName, data]) => ({
-      name: topicName, difficulty: data.difficulty, last_revised: data.last_revised ?? 0
+      name: topicName, difficulty: data.difficulty, last_revised: data.last_revised ?? 0, original: { ...data }
     })) : [];
     document.querySelector('input[name="tracking-mode"][value="' + (subject.topics ? "topics" : "whole") + '"]').checked = true;
     $("editor-title").textContent = "Edit " + name;
@@ -236,19 +236,20 @@
         const topicName = item.name.trim();
         if (!topicName) return showNotice("Every topic needs a name.", "error");
         if (Object.prototype.hasOwnProperty.call(topics, topicName)) return showNotice("Topic names must be unique within a subject.", "error");
-        topics[topicName] = { difficulty: Number(item.difficulty), last_revised: item.last_revised ?? 0 };
+        topics[topicName] = { ...(item.original || {}), difficulty: Number(item.difficulty), last_revised: item.last_revised ?? 0 };
       }
       if (!Object.keys(topics).length) return showNotice("Add at least one topic, or choose whole-subject tracking.", "error");
     }
 
     const old = editingName ? subjects[editingName] : null;
     const nextSubject = {
+      ...(old || {}),
       current_grade: currentGrade,
       target_grade: targetGrade,
       difficulty,
       revision_platforms: platformDraft.map((value) => value.trim()).filter(Boolean),
       topics,
-      last_revised: topics === null ? (old && old.topics === null ? old.last_revised : 0) : (old ? old.last_revised : 0)
+      last_revised: old ? old.last_revised : 0
     };
     if (topics) {
       Object.entries(topics).forEach(([topicName, topic]) => {
@@ -263,6 +264,64 @@
     renderSubjects();
     renderPreview();
     showNotice(name + (old ? " updated." : " added.") + " Your changes are still only in this browser.", "success");
+  }
+
+  function validateImportedSubjects(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("The file must contain a JSON object of subjects.");
+    }
+    const names = Object.keys(data);
+    if (!names.length) throw new Error("This file does not contain any subjects.");
+    for (const name of names) {
+      const subject = data[name];
+      if (!name.trim() || !subject || typeof subject !== "object" || Array.isArray(subject)) {
+        throw new Error('The subject "' + name + '" has an invalid format.');
+      }
+      for (const field of ["current_grade", "target_grade", "difficulty", "revision_platforms", "topics", "last_revised"]) {
+        if (!(field in subject)) throw new Error('"' + name + '" is missing the "' + field + '" field.');
+      }
+      if (!Number.isFinite(Number(subject.current_grade)) || !Number.isFinite(Number(subject.target_grade)) ||
+          !Number.isFinite(Number(subject.difficulty)) || !Array.isArray(subject.revision_platforms) ||
+          !(subject.topics === null || (subject.topics && typeof subject.topics === "object" && !Array.isArray(subject.topics)))) {
+        throw new Error('The data for "' + name + '" does not match the Subject Picker format.');
+      }
+      if (subject.topics) {
+        for (const [topicName, topic] of Object.entries(subject.topics)) {
+          if (!topicName.trim() || !topic || typeof topic !== "object" || Array.isArray(topic) ||
+              !Number.isFinite(Number(topic.difficulty)) || !("last_revised" in topic)) {
+            throw new Error('A topic in "' + name + '" has an invalid format.');
+          }
+        }
+      }
+    }
+    return data;
+  }
+
+  async function importJsonFile(file) {
+    if (!file) return;
+    $("import-file-name").textContent = file.name;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const imported = validateImportedSubjects(parsed);
+      if (Object.keys(subjects).length && !window.confirm("Replace the subjects currently in the editor with the uploaded file?")) {
+        $("import-json").value = "";
+        $("import-file-name").textContent = "Import cancelled";
+        return;
+      }
+      Object.keys(subjects).forEach((key) => delete subjects[key]);
+      Object.entries(imported).forEach(([name, subject]) => {
+        subjects[name] = JSON.parse(JSON.stringify(subject));
+      });
+      resetForm();
+      renderSubjects();
+      renderPreview();
+      showNotice("Imported " + Object.keys(subjects).length + " subject(s) from " + file.name + ". You can now edit them and download the updated file.", "success");
+    } catch (error) {
+      showNotice("Could not import this file: " + error.message, "error");
+      $("import-file-name").textContent = "Import failed";
+    } finally {
+      $("import-json").value = "";
+    }
   }
 
   function downloadJson() {
@@ -286,6 +345,9 @@
     renderTopics();
     renderPreview();
     $("subject-form").addEventListener("submit", saveSubject);
+    $("import-json").addEventListener("change", (event) => {
+      importJsonFile(event.target.files && event.target.files[0]);
+    });
     $("subject-difficulty").addEventListener("input", () => {
       $("subject-difficulty-output").textContent = $("subject-difficulty").value + " / 10";
     });
